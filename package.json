@@ -1,6 +1,6 @@
 {
   "name": "opencode-prompt-polisher",
-  "version": "0.3.0",
+  "version": "2.0.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -26,5 +26,6 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "tsup && node tests/match-rules.test.mjs"
-  }
+  },
+  "description": "OpenCode prompt polisher with v1/v2-compatible release packaging (review-first /polish and /polish-send)."
 }

@@ -1223,18 +1223,17 @@ const plugin = {
             // are visible in the UI and `synthetic` is not (2026-10-03 —
             // review-via-synthetic shipped, user reports no visible text,
             // same reason an earlier build moved off synthetic). The rewrite
-            // ships fenced so it reads as quotable content. Residual risk,
-            // stated plainly: an instruction-shaped rewrite of a fragment
-            // ("Please give me a cookie.") can still be obeyed as a task —
-            // the channel that would stop it is the one the user cannot see.
-            // The frame stays one line: the old long review-only preface was
-            // noise. No interrupt anywhere on this path (whole-session
-            // abort + error flash on every use — both rejected).
+            // ships fenced so it reads as quotable content. `noReply: true`
+            // keeps the review visible/copyable without treating it as a user
+            // message that requires an agent reply (synthetic/no-reply pattern
+            // used by other plugins; copy/paste preserved via prompt delivery).
+            // The frame stays one line. No interrupt anywhere on this path.
             await ctx.session.prompt({
               ...promptInput,
               sessionID,
               text: `Copy to use:\n\n\`\`\`\n${finalText}\n\`\`\``,
               delivery,
+              noReply: true,
             })
           } else {
             // Failure path: the original prompt stays unsent (never
@@ -1249,6 +1248,7 @@ const plugin = {
                 sessionID,
                 text: `Polish failed: ${result.error}\n\nOriginal prompt:\n\n${original}`,
                 delivery,
+                noReply: true,
               })
             } catch {
               // Last resort — the original prompt is still in the session

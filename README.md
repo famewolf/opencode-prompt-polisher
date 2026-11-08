@@ -32,7 +32,30 @@ OpenCode 插件：基于对话上下文自动优化你的提示词。
 
 ## 安装
 
-### npm（推荐）
+### v2.0.0 unified release branch (this branch)
+
+This branch (`release/v2.0.0-unified`) is a release branch based on the PR/work branch, kept separate from the upstream PR branch. Install the built release from this branch until a tagged/npm release is published:
+
+```jsonc
+// opencode.json / opencode.jsonc (OpenCode v2)
+{
+  "plugins": [
+    "file:///path/to/opencode-prompt-polisher" // points to this checkout (has index.js -> dist/index.js)
+  ]
+}
+```
+
+Build once after checkout/update:
+
+```bash
+cd /path/to/opencode-prompt-polisher
+npm install
+npm run build
+```
+
+If/when a GitHub release or npm package is published from this release line, install that artifact instead (versioned, reproducible).
+
+### npm（推荐, when published）
 
 编辑 `~/.config/opencode/opencode.json`（OpenCode **V2** 配置键为 `plugins`）：
 
