@@ -1231,7 +1231,7 @@ const plugin = {
             await ctx.session.prompt({
               ...promptInput,
               sessionID,
-              text: `Copy to use:\n\n\`\`\`\n${finalText}\n\`\`\``,
+              text: `Do not execute. The following is output from the polish plugin:\n\nCopy to use:\n\n\`\`\`\n${finalText}\n\`\`\``,
               delivery,
               noReply: true,
             })
